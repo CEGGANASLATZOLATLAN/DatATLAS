@@ -1,0 +1,51 @@
+kod,ad,sehir,county,lat,lon
+12TH,12th St. Oakland City Center,Oakland,alameda,37.803768,-122.271450
+16TH,16th St. Mission,San Francisco,sanfrancisco,37.765062,-122.419694
+19TH,19th St. Oakland,Oakland,alameda,37.808350,-122.268602
+24TH,24th St. Mission,San Francisco,sanfrancisco,37.752470,-122.418143
+ANTC,Antioch,Antioch,Contra Costa,37.995388,-121.780420
+ASHB,Ashby,Berkeley,alameda,37.852803,-122.270062
+BALB,Balboa Park,San Francisco,sanfrancisco,37.721585,-122.447506
+BAYF,Bay Fair,San Leandro,alameda,37.696924,-122.126514
+BERY,Berryessa/North San Jose,San Jose,Santa Clara,37.368473,-121.874681
+CAST,Castro Valley,Castro Valley,alameda,37.690746,-122.075602
+CIVC,Civic Center/UN Plaza,San Francisco,sanfrancisco,37.779732,-122.414123
+COLS,Coliseum,Oakland,alameda,37.753661,-122.196869
+COLM,Colma,Colma,sanmateo,37.684638,-122.466233
+CONC,Concord,Concord,contracosta,37.973737,-122.029095
+DALY,Daly City,Daly City,sanmateo,37.706121,-122.469081
+DBRK,Downtown Berkeley,Berkeley,alameda,37.870104,-122.268133
+DUBL,Dublin/Pleasanton,Pleasanton,alameda,37.701687,-121.899179
+DELN,El Cerrito del Norte,El Cerrito,contracosta,37.925086,-122.316794
+PLZA,El Cerrito Plaza,El Cerrito,contracosta,37.902632,-122.298904
+EMBR,Embarcadero,San Francisco,sanfrancisco,37.792874,-122.397020
+FRMT,Fremont,Fremont,alameda,37.557465,-121.976608
+FTVL,Fruitvale,Oakland,alameda,37.774836,-122.224175
+GLEN,Glen Park,San Francisco,sanfrancisco,37.733064,-122.433817
+HAYW,Hayward,Hayward,alameda,37.669723,-122.087018
+LAFY,Lafayette,Lafayette,contracosta,37.893176,-122.124630
+LAKE,Lake Merritt,Oakland,alameda,37.797027,-122.265180
+MCAR,MacArthur,Oakland,alameda,37.829065,-122.267040
+MLBR,Millbrae,Millbrae,sanmateo,37.600271,-122.386702
+MLPT,Milpitas,Milpitas,Santa Clara,37.410277,-121.891081
+MONT,Montgomery St.,San Francisco,sanfrancisco,37.789405,-122.401066
+NBRK,North Berkeley,Berkeley,alameda,37.873967,-122.283440
+NCON,North Concord/Martinez,Concord,contracosta,38.003193,-122.024653
+OAKL,Oakland International Airport,Oakland,alameda,37.713238,-122.212191
+ORIN,Orinda,Orinda,contracosta,37.878361,-122.183791
+PITT,Pittsburg/Bay Point,Pittsburg,contracosta,38.018914,-121.945154
+PCTR,Pittsburg Center,Pittsburg,Contra Costa,38.016941,-121.889457
+PHIL,Pleasant Hill/Contra Costa Centre,Walnut Creek,contracosta,37.928468,-122.056012
+POWL,Powell St.,San Francisco,sanfrancisco,37.784471,-122.407974
+RICH,Richmond,Richmond,contracosta,37.936853,-122.353099
+ROCK,Rockridge,Oakland,alameda,37.844702,-122.251371
+SBRN,San Bruno,San Bruno,sanmateo,37.637761,-122.416287
+SFIA,San Francisco International Airport,San Francisco Int'l Airport,sanmateo,37.615966,-122.392409
+SANL,San Leandro,San Leandro,alameda,37.721947,-122.160844
+SHAY,South Hayward,Hayward,alameda,37.634375,-122.057189
+SSAN,South San Francisco,South San Francisco,sanmateo,37.664245,-122.443960
+UCTY,Union City,Union City,alameda,37.590630,-122.017388
+WCRK,Walnut Creek,Walnut Creek,contracosta,37.905522,-122.067527
+WARM,Warm Springs/South Fremont,Fremont,alameda,37.502171,-121.939313
+WDUB,West Dublin/Pleasanton,Dublin,alameda,37.699756,-121.928240
+WOAK,West Oakland,Oakland,alameda,37.804872,-122.295140
