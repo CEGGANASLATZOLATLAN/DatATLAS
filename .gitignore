@@ -1,0 +1,9 @@
+.env
+veri/**/*.parquet
+veri/**/*.csv
+node_modules/
+__pycache__/
+.venv/
+venv/
+.DS_Store
+*.log
