@@ -2,63 +2,9 @@
 
 Katman adları standart SOA referans modelinden alındı; derste işlenen tanımla karşılaştırıp gerekirse adları uyarla.
 
-```mermaid
-flowchart TB
-    subgraph K1["1 · Sunum katmanı"]
-        VUE["Vue dashboard<br/>frontend/"]
-        PM["Postman koleksiyonu<br/>docs/postman/"]
-    end
+![DatATLAS 6 katmanlı SOA mimarisi](mimari.png)
 
-    subgraph K2["2 · İş süreci (orkestrasyon) katmanı"]
-        TS["tahminSureci<br/>istasyon + hava + tatil → gRPC"]
-        RS["raporSureci<br/>yetki kontrolü → SOAP"]
-    end
-
-    subgraph K3["3 · Servis katmanı"]
-        REST["REST API · Node/Express<br/>:3000/api · JWT"]
-        SOAP["SOAP RaporServisi<br/>:8001/rapor?wsdl"]
-        GRPC["gRPC TahminServisi<br/>:50051 · proto/tahmin.proto"]
-    end
-
-    subgraph K4["4 · Servis bileşenleri katmanı"]
-        BIL["gateway/src/bilesenler<br/>şehir, istasyon sorguları"]
-        MET["soap-rapor/metrikler.js<br/>karşılaştırma metrikleri"]
-        ML["grpc-tahmin/sunucu.py<br/>HistGradientBoosting modeli"]
-    end
-
-    subgraph K5["5 · Entegrasyon katmanı"]
-        DBA["ortak/db.js<br/>RLS bağlamı: app.rol, app.sehir_id"]
-        SC["soapIstemci.js"]
-        GC["grpcIstemci.js"]
-        OM["openMeteo.js<br/>10 dk önbellek"]
-    end
-
-    subgraph K6["6 · Operasyonel sistemler / veri katmanı"]
-        PG[("PostgreSQL 18<br/>atlas şeması · RLS · MV")]
-        OMAPI(["Open-Meteo API"])
-        MODEL[["model/tahmin_modeli.joblib"]]
-    end
-
-    VUE --> REST
-    PM --> REST
-    PM --> SOAP
-    REST --> TS
-    REST --> RS
-    REST --> BIL
-    TS --> BIL
-    TS --> GC
-    TS --> OM
-    RS --> SC
-    SC --> SOAP
-    GC --> GRPC
-    SOAP --> MET
-    GRPC --> ML
-    BIL --> DBA
-    MET --> DBA
-    DBA --> PG
-    OM --> OMAPI
-    ML --> MODEL
-```
+Vektörel hâli: [mimari.svg](mimari.svg)
 
 ## Katmanlar
 
