@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package datatlas.tahmin;
+
+service TahminServisi {
+  rpc YolcuTahmin (TahminIstegi) returns (TahminYaniti);
+  rpc GunlukProfil (ProfilIstegi) returns (ProfilYaniti);
+  rpc ModelBilgisi (Bos) returns (ModelBilgi);
+}
+
+message Bos {}
+
+message TahminIstegi {
+  int32 istasyon_id = 1;
+  string tarih = 2;
+  int32 saat = 3;
+  double sicaklik_c = 4;
+  double yagis_mm = 5;
+  bool ozel_gun = 6;
+}
+
+message TahminYaniti {
+  int32 istasyon_id = 1;
+  string sehir_kod = 2;
+  string tarih = 3;
+  int32 saat = 4;
+  int32 tahmini_yolcu = 5;
+  int32 tipik_yolcu = 6;
+  string aciklama = 7;
+}
+
+message SaatlikHava {
+  int32 saat = 1;
+  double sicaklik_c = 2;
+  double yagis_mm = 3;
+}
+
+message ProfilIstegi {
+  int32 istasyon_id = 1;
+  string tarih = 2;
+  repeated SaatlikHava hava = 3;
+  bool ozel_gun = 4;
+}
+
+message ProfilYaniti {
+  int32 istasyon_id = 1;
+  string sehir_kod = 2;
+  string tarih = 3;
+  repeated TahminYaniti saatler = 4;
+  int32 toplam_tahmin = 5;
+}
+
+message ModelBilgi {
+  string model_turu = 1;
+  string egitim_donemi = 2;
+  string test_donemi = 3;
+  double test_mae = 4;
+  double test_r2 = 5;
+  double referans_mae = 6;
+  repeated string ozellikler = 7;
+  int32 egitim_satir = 8;
+}

@@ -43,7 +43,7 @@ BEGIN
     JOIN atlas.ulasim_turu u ON u.kod = i.ulasim_turu
     ON CONFLICT (sehir_id, kaynak_kod) DO UPDATE
         SET ad = EXCLUDED.ad, bolge_id = EXCLUDED.bolge_id, ulasim_turu_id = EXCLUDED.ulasim_turu_id,
-            lat = EXCLUDED.lat, lon = EXCLUDED.lon;
+            lat = COALESCE(EXCLUDED.lat, atlas.istasyon.lat), lon = COALESCE(EXCLUDED.lon, atlas.istasyon.lon);
     GET DIAGNOSTICS v_satir = ROW_COUNT;
     INSERT INTO atlas.yukleme_log (tablo, satir, sure_ms)
     VALUES ('istasyon', v_satir, EXTRACT(MILLISECONDS FROM clock_timestamp() - v_baslangic));

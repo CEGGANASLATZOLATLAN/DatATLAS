@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="RaporServisi"
+    targetNamespace="http://datatlas.dev/rapor"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://datatlas.dev/rapor"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://datatlas.dev/rapor" elementFormDefault="qualified">
+
+      <xsd:simpleType name="Metrik">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="gunluk_ortalama"/>
+          <xsd:enumeration value="gece_endeksi"/>
+          <xsd:enumeration value="hafta_sonu_orani"/>
+          <xsd:enumeration value="sabah_zirve_saati"/>
+          <xsd:enumeration value="aksam_zirve_saati"/>
+          <xsd:enumeration value="yagmur_etkisi"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+
+      <xsd:complexType name="SehirDegeri">
+        <xsd:sequence>
+          <xsd:element name="sehirKod" type="xsd:string"/>
+          <xsd:element name="sehirAd" type="xsd:string"/>
+          <xsd:element name="deger" type="xsd:double"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:element name="SehirKarsilastirIstegi">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sehir1" type="xsd:string"/>
+            <xsd:element name="sehir2" type="xsd:string"/>
+            <xsd:element name="metrik" type="tns:Metrik"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="SehirKarsilastirYaniti">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="metrik" type="xsd:string"/>
+            <xsd:element name="aciklama" type="xsd:string"/>
+            <xsd:element name="birim" type="xsd:string"/>
+            <xsd:element name="sehir1" type="tns:SehirDegeri"/>
+            <xsd:element name="sehir2" type="tns:SehirDegeri"/>
+            <xsd:element name="fark" type="xsd:double"/>
+            <xsd:element name="yorum" type="xsd:string"/>
+            <xsd:element name="olusturmaZamani" type="xsd:dateTime"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="SehirOzetiIstegi">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sehir" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="SehirOzetiYaniti">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sehirKod" type="xsd:string"/>
+            <xsd:element name="sehirAd" type="xsd:string"/>
+            <xsd:element name="gunlukOrtalama" type="xsd:double"/>
+            <xsd:element name="geceEndeksi" type="xsd:double"/>
+            <xsd:element name="haftaSonuOrani" type="xsd:double"/>
+            <xsd:element name="sabahZirveSaati" type="xsd:int"/>
+            <xsd:element name="aksamZirveSaati" type="xsd:int"/>
+            <xsd:element name="yagmurEtkisi" type="xsd:double"/>
+            <xsd:element name="olusturmaZamani" type="xsd:dateTime"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <message name="SehirKarsilastirGiris">
+    <part name="parameters" element="tns:SehirKarsilastirIstegi"/>
+  </message>
+  <message name="SehirKarsilastirCikis">
+    <part name="parameters" element="tns:SehirKarsilastirYaniti"/>
+  </message>
+  <message name="SehirOzetiGiris">
+    <part name="parameters" element="tns:SehirOzetiIstegi"/>
+  </message>
+  <message name="SehirOzetiCikis">
+    <part name="parameters" element="tns:SehirOzetiYaniti"/>
+  </message>
+
+  <portType name="RaporPortType">
+    <operation name="SehirKarsilastir">
+      <input message="tns:SehirKarsilastirGiris"/>
+      <output message="tns:SehirKarsilastirCikis"/>
+    </operation>
+    <operation name="SehirOzeti">
+      <input message="tns:SehirOzetiGiris"/>
+      <output message="tns:SehirOzetiCikis"/>
+    </operation>
+  </portType>
+
+  <binding name="RaporBinding" type="tns:RaporPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="SehirKarsilastir">
+      <soap:operation soapAction="http://datatlas.dev/rapor/SehirKarsilastir"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="SehirOzeti">
+      <soap:operation soapAction="http://datatlas.dev/rapor/SehirOzeti"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="RaporServisi">
+    <port name="RaporPort" binding="tns:RaporBinding">
+      <soap:address location="http://localhost:8001/rapor"/>
+    </port>
+  </service>
+</definitions>

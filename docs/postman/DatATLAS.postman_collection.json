@@ -1,0 +1,926 @@
+{
+  "info": {
+    "name": "DatATLAS",
+    "description": "DatATLAS servisleri: REST gateway (JWT), SOAP rapor servisi, gRPC tahmin servisi (gateway üzerinden).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "soapUrl",
+      "value": "http://localhost:8001"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0 · Sağlık ve giriş",
+      "item": [
+        {
+          "name": "Servis durumu",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/saglik",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saglik"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Giriş · analist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/giris",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "giris"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"cinar.mizrak@datatlas.dev\",\n  \"sifre\": \"demo_analist_123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v = pm.response.json();",
+                  "pm.test('token geldi', () => pm.expect(v.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', v.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Giriş · İstanbul yetkilisi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/giris",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "giris"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"harun.aydemir@datatlas.dev\",\n  \"sifre\": \"demo_ist_123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v = pm.response.json();",
+                  "pm.test('token geldi', () => pm.expect(v.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', v.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Giriş · admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/giris",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "giris"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"cagan.simsek@datatlas.dev\",\n  \"sifre\": \"demo_admin_123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v = pm.response.json();",
+                  "pm.test('token geldi', () => pm.expect(v.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', v.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yanlış şifre (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/giris",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "giris"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"cinar.mizrak@datatlas.dev\",\n  \"sifre\": \"yanlis\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Token bilgisi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ben",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ben"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 · Şehirler ve istasyonlar (REST + RLS)",
+      "item": [
+        {
+          "name": "Şehirler",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sehirler",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sehirler"
+              ]
+            },
+            "description": "İstanbul yetkilisiyle girişte sadece IST döner.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Saatlik profil · SF hafta içi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sehirler/SF/saatlik-profil?gun_tipi=hafta_ici",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sehirler",
+                "SF",
+                "saatlik-profil"
+              ],
+              "query": [
+                {
+                  "key": "gun_tipi",
+                  "value": "hafta_ici"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Haftalık ritim · NYC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sehirler/NYC/haftalik-ritim",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sehirler",
+                "NYC",
+                "haftalik-ritim"
+              ]
+            },
+            "description": "İstanbul yetkilisiyle 404 döner (RLS).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "İstasyonlar · IST",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sehirler/IST/istasyonlar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sehirler",
+                "IST",
+                "istasyonlar"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "İstasyon detayı · Taksim Güney",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/istasyonlar/857",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "istasyonlar",
+                "857"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Anomali günleri",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/anomaliler",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anomaliler"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Maskeli kullanıcılar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/kullanicilar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kullanicilar"
+              ]
+            },
+            "description": "Sadece admin ve analist.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Hava (Open-Meteo hazır API)",
+      "item": [
+        {
+          "name": "Güncel hava · İstanbul",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sehirler/IST/hava",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sehirler",
+                "IST",
+                "hava"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Güncel hava · San Francisco",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sehirler/SF/hava",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sehirler",
+                "SF",
+                "hava"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · Tahmin (gateway → gRPC)",
+      "item": [
+        {
+          "name": "Model bilgisi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/model",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "model"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tek saat · Grand Central 17:00",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tahmin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tahmin"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"istasyon_id\": 290,\n  \"tarih\": \"2024-03-12\",\n  \"saat\": 17\n}"
+            }
+          }
+        },
+        {
+          "name": "Günlük profil · Taksim (yarın)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tahmin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tahmin"
+              ]
+            },
+            "description": "Tarihi yarının tarihiyle değiştir; hava Open-Meteo'dan gelir.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"istasyon_id\": 857,\n  \"tarih\": \"2026-12-12\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Hatalı tarih (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tahmin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tahmin"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"istasyon_id\": 290,\n  \"tarih\": \"2024-13-45\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · Rapor (gateway → SOAP)",
+      "item": [
+        {
+          "name": "Şehir özeti · IST",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rapor/ozet/IST",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rapor",
+                "ozet",
+                "IST"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karşılaştır · gece endeksi IST-NYC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rapor/karsilastir?sehir1=IST&sehir2=NYC&metrik=gece_endeksi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rapor",
+                "karsilastir"
+              ],
+              "query": [
+                {
+                  "key": "sehir1",
+                  "value": "IST"
+                },
+                {
+                  "key": "sehir2",
+                  "value": "NYC"
+                },
+                {
+                  "key": "metrik",
+                  "value": "gece_endeksi"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karşılaştır · hafta sonu oranı IST-SF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rapor/karsilastir?sehir1=IST&sehir2=SF&metrik=hafta_sonu_orani",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rapor",
+                "karsilastir"
+              ],
+              "query": [
+                {
+                  "key": "sehir1",
+                  "value": "IST"
+                },
+                {
+                  "key": "sehir2",
+                  "value": "SF"
+                },
+                {
+                  "key": "metrik",
+                  "value": "hafta_sonu_orani"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karşılaştır · yağmur etkisi NYC-SF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rapor/karsilastir?sehir1=NYC&sehir2=SF&metrik=yagmur_etkisi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rapor",
+                "karsilastir"
+              ],
+              "query": [
+                {
+                  "key": "sehir1",
+                  "value": "NYC"
+                },
+                {
+                  "key": "sehir2",
+                  "value": "SF"
+                },
+                {
+                  "key": "metrik",
+                  "value": "yagmur_etkisi"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 · SOAP (doğrudan, XML)",
+      "item": [
+        {
+          "name": "WSDL",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{soapUrl}}/rapor?wsdl",
+              "host": [
+                "{{soapUrl}}"
+              ],
+              "path": [
+                "rapor"
+              ],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SehirOzeti · NYC",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "http://datatlas.dev/rapor/SehirOzeti"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:r=\"http://datatlas.dev/rapor\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <r:SehirOzetiIstegi>\n      <r:sehir>NYC</r:sehir>\n    </r:SehirOzetiIstegi>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{soapUrl}}/rapor",
+              "host": [
+                "{{soapUrl}}"
+              ],
+              "path": [
+                "rapor"
+              ]
+            }
+          }
+        },
+        {
+          "name": "SehirKarsilastir · sabah zirvesi",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "http://datatlas.dev/rapor/SehirKarsilastir"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:r=\"http://datatlas.dev/rapor\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <r:SehirKarsilastirIstegi>\n      <r:sehir1>IST</r:sehir1>\n      <r:sehir2>SF</r:sehir2>\n      <r:metrik>sabah_zirve_saati</r:metrik>\n    </r:SehirKarsilastirIstegi>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{soapUrl}}/rapor",
+              "host": [
+                "{{soapUrl}}"
+              ],
+              "path": [
+                "rapor"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hatalı metrik (SOAP Fault)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "http://datatlas.dev/rapor/SehirKarsilastir"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:r=\"http://datatlas.dev/rapor\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <r:SehirKarsilastirIstegi>\n      <r:sehir1>IST</r:sehir1>\n      <r:sehir2>NYC</r:sehir2>\n      <r:metrik>uydurma</r:metrik>\n    </r:SehirKarsilastirIstegi>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{soapUrl}}/rapor",
+              "host": [
+                "{{soapUrl}}"
+              ],
+              "path": [
+                "rapor"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

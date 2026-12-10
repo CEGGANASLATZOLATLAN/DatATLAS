@@ -1,0 +1,19 @@
+{
+  "name": "datatlas-servisler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "soap": "node soap-rapor/sunucu.js",
+    "gateway": "node gateway/src/sunucu.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "soap": "^1.14.2"
+  }
+}

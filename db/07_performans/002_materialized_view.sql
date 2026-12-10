@@ -32,5 +32,5 @@ BEGIN
 END;
 $$;
 
-GRANT SELECT ON atlas.mv_sehir_saatlik, atlas.mv_istasyon_gunluk TO datatlas_admin, datatlas_analist;
+GRANT SELECT ON atlas.mv_sehir_saatlik, atlas.mv_istasyon_gunluk TO datatlas_admin, datatlas_analist, datatlas_api;
 GRANT EXECUTE ON PROCEDURE atlas.sp_mv_yenile() TO datatlas_admin;

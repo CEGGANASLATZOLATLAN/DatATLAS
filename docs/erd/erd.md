@@ -135,9 +135,11 @@ erDiagram
 
 | Tür | Adet |
 |---|---|
-| PRIMARY KEY | 13 |
-| FOREIGN KEY | 15 |
+| PRIMARY KEY | 14 |
+| FOREIGN KEY | 16 |
 | UNIQUE | 9 |
 | CHECK | 19 |
-| NOT NULL | 57 |
+| NOT NULL | 59 |
 | DEFAULT | 4 |
+
+Sayılar `pg_constraint` kataloğundan, `atlas` şeması için, partition alt tabloları hariç sayıldı. 13 tablonun kısıtları `db/02_kisitlar` içinde; buna güvenlik katmanındaki `yetki_sehir` tablosunun 1 PK, 1 FK ve 2 NOT NULL kısıtı ekleniyor. DEFAULT değerler katalogda kısıt olarak tutulmadığı için ayrıca sayıldı.
