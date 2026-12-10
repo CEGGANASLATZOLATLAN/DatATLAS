@@ -1,0 +1,331 @@
+=== 1. Partition pruning: Mart 2024 toplam yolcu ===
+--- index taramaları kapalı, sadece pruning etkisi ölçülüyor
+SET
+SET
+SET
+--- ÖNCE: pruning kapalı, 7 bölümün hepsi baştan sona taranır
+SET
+                                                                                        QUERY PLAN                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=258926.21..258926.22 rows=1 width=8) (actual time=299.584..301.215 rows=1.00 loops=1)
+   Buffers: shared hit=15154 read=109799
+   ->  Gather  (cost=258925.99..258926.20 rows=2 width=8) (actual time=298.641..301.205 rows=3.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=15154 read=109799
+         ->  Partial Aggregate  (cost=257925.99..257926.00 rows=1 width=8) (actual time=292.173..292.176 rows=1.00 loops=3)
+               Buffers: shared hit=15154 read=109799
+               ->  Parallel Append  (cost=0.00..254470.65 rows=1382137 width=4) (actual time=162.271..261.740 rows=1105704.67 loops=3)
+                     Buffers: shared hit=15154 read=109799
+                     ->  Parallel Seq Scan on saatlik_yolculuk_2024_05 saatlik_yolculuk_5  (cost=0.00..42781.07 rows=1 width=4) (actual time=107.916..107.917 rows=0.00 loops=1)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                           Rows Removed by Filter: 3390092
+                           Buffers: shared hit=5060 read=16533
+                     ->  Parallel Seq Scan on saatlik_yolculuk_2024_06 saatlik_yolculuk_6  (cost=0.00..42648.19 rows=1 width=4) (actual time=106.162..106.163 rows=0.00 loops=1)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                           Rows Removed by Filter: 3379550
+                           Buffers: shared hit=5070 read=16456
+                     ->  Parallel Seq Scan on saatlik_yolculuk_2024_03 saatlik_yolculuk_3  (cost=0.00..41860.96 rows=1382131 width=4) (actual time=0.063..57.904 rows=1105704.67 loops=3)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                           Buffers: shared read=21129
+                     ->  Parallel Seq Scan on saatlik_yolculuk_2024_04 saatlik_yolculuk_4  (cost=0.00..41217.33 rows=1 width=4) (actual time=47.951..47.951 rows=0.00 loops=2)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                           Rows Removed by Filter: 1633066
+                           Buffers: shared hit=4836 read=15968
+                     ->  Parallel Seq Scan on saatlik_yolculuk_2024_01 saatlik_yolculuk_1  (cost=0.00..40676.22 rows=1 width=4) (actual time=91.385..91.385 rows=0.00 loops=1)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                           Rows Removed by Filter: 3223235
+                           Buffers: shared hit=94 read=20437
+                     ->  Parallel Seq Scan on saatlik_yolculuk_2024_02 saatlik_yolculuk_2  (cost=0.00..38376.19 rows=1 width=4) (actual time=85.251..85.251 rows=0.00 loops=1)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                           Rows Removed by Filter: 3040990
+                           Buffers: shared hit=94 read=19276
+                     ->  Parallel Seq Scan on saatlik_yolculuk_diger saatlik_yolculuk_7  (cost=0.00..0.00 rows=1 width=4) (actual time=0.001..0.001 rows=0.00 loops=1)
+                           Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+ Planning:
+   Buffers: shared hit=609 read=22
+ Planning Time: 0.688 ms
+ JIT:
+   Functions: 92
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.647 ms (Deform 0.634 ms), Inlining 0.000 ms, Optimization 0.748 ms, Emission 15.099 ms, Total 17.494 ms
+ Execution Time: 310.296 ms
+(43 rows)
+
+--- SONRA: pruning açık, sadece Mart bölümü taranır
+RESET
+                                                                                    QUERY PLAN                                                                                    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=46316.50..46316.51 rows=1 width=8) (actual time=94.001..95.236 rows=1.00 loops=1)
+   Buffers: shared hit=282 read=20847
+   ->  Gather  (cost=46316.29..46316.50 rows=2 width=8) (actual time=93.997..95.232 rows=3.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=282 read=20847
+         ->  Partial Aggregate  (cost=45316.29..45316.30 rows=1 width=8) (actual time=88.230..88.231 rows=1.00 loops=3)
+               Buffers: shared hit=282 read=20847
+               ->  Parallel Seq Scan on saatlik_yolculuk_2024_03 saatlik_yolculuk  (cost=0.00..41860.96 rows=1382131 width=4) (actual time=0.059..56.724 rows=1105704.67 loops=3)
+                     Filter: ((tarih >= '2024-03-01'::date) AND (tarih <= '2024-03-31'::date))
+                     Buffers: shared hit=282 read=20847
+ Planning:
+   Buffers: shared hit=9
+ Planning Time: 0.114 ms
+ Execution Time: 95.247 ms
+(15 rows)
+
+RESET
+RESET
+RESET
+=== 2. Index: Grand Central istasyonunun günlük yolcusu ===
+--- ÖNCE: uygun index yok, sıralı tarama
+--- (PG18 skip scan ile PK index'ini kısmen kullanabildiği için index taramaları kapatıldı)
+DROP INDEX
+SET
+SET
+SET
+                                                                                       QUERY PLAN                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=270168.66..270181.93 rows=101 width=12) (actual time=730.167..735.639 rows=182.00 loops=1)
+   Group Key: y.tarih
+   Buffers: shared hit=15333 read=109669
+   ->  Gather Merge  (cost=270168.66..270180.42 rows=101 width=8) (actual time=730.124..734.047 rows=38078.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=15333 read=109669
+         ->  Sort  (cost=269168.63..269168.74 rows=42 width=8) (actual time=723.634..723.974 rows=12692.67 loops=3)
+               Sort Key: y.tarih
+               Sort Method: quicksort  Memory: 703kB
+               Buffers: shared hit=15333 read=109669
+               Worker 0:  Sort Method: quicksort  Memory: 675kB
+               Worker 1:  Sort Method: quicksort  Memory: 668kB
+               ->  Hash Join  (cost=34.61..269167.50 rows=42 width=8) (actual time=81.045..722.480 rows=12692.67 loops=3)
+                     Hash Cond: (i.sehir_id = s.sehir_id)
+                     Buffers: shared hit=15317 read=109669
+                     ->  Hash Join  (cost=22.10..269132.33 rows=8453 width=10) (actual time=76.134..716.448 rows=12692.67 loops=3)
+                           Hash Cond: (y.istasyon_id = i.istasyon_id)
+                           Buffers: shared hit=15315 read=109668
+                           ->  Parallel Append  (cost=0.00..247559.97 rows=8173799 width=12) (actual time=0.056..518.655 rows=6539038.00 loops=3)
+                                 Buffers: shared hit=15285 read=109668
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_2024_05 y_5  (cost=0.00..35718.38 rows=1412538 width=12) (actual time=0.027..145.334 rows=3390092.00 loops=1)
+                                       Buffers: shared hit=5154 read=16439
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_2024_06 y_6  (cost=0.00..35607.46 rows=1408146 width=12) (actual time=0.078..148.630 rows=3379550.00 loops=1)
+                                       Buffers: shared hit=5164 read=16362
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_2024_03 y_3  (cost=0.00..34950.31 rows=1382131 width=12) (actual time=0.240..44.077 rows=1105704.67 loops=3)
+                                       Buffers: shared hit=564 read=20565
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_2024_04 y_4  (cost=0.00..34412.89 rows=1360889 width=12) (actual time=0.043..70.244 rows=1633066.50 loops=2)
+                                       Buffers: shared hit=4027 read=16777
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_2024_01 y_1  (cost=0.00..33961.15 rows=1343015 width=12) (actual time=0.061..125.424 rows=3223235.00 loops=1)
+                                       Buffers: shared hit=188 read=20343
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_2024_02 y_2  (cost=0.00..32040.79 rows=1267079 width=12) (actual time=0.061..120.678 rows=3040990.00 loops=1)
+                                       Buffers: shared hit=188 read=19182
+                                 ->  Parallel Seq Scan on saatlik_yolculuk_diger y_7  (cost=0.00..0.00 rows=1 width=12) (actual time=0.001..0.001 rows=0.00 loops=1)
+                           ->  Hash  (cost=22.09..22.09 rows=1 width=6) (actual time=0.052..0.052 rows=1.00 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=30
+                                 ->  Seq Scan on istasyon i  (cost=0.00..22.09 rows=1 width=6) (actual time=0.029..0.050 rows=1.00 loops=3)
+                                       Filter: ((kaynak_kod)::text = '610'::text)
+                                       Rows Removed by Filter: 966
+                                       Buffers: shared hit=30
+                     ->  Hash  (cost=12.50..12.50 rows=1 width=2) (actual time=4.904..4.905 rows=1.00 loops=3)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=2 read=1
+                           ->  Seq Scan on sehir s  (cost=0.00..12.50 rows=1 width=2) (actual time=4.899..4.900 rows=1.00 loops=3)
+                                 Filter: ((kod)::text = 'NYC'::text)
+                                 Rows Removed by Filter: 2
+                                 Buffers: shared hit=2 read=1
+ Planning:
+   Buffers: shared hit=474 read=14 dirtied=1
+ Planning Time: 0.510 ms
+ JIT:
+   Functions: 102
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.490 ms (Deform 0.662 ms), Inlining 0.000 ms, Optimization 0.751 ms, Emission 14.037 ms, Total 16.278 ms
+ Execution Time: 736.161 ms
+(56 rows)
+
+RESET
+RESET
+RESET
+--- index oluşturuluyor: (istasyon_id, tarih)
+CREATE INDEX
+ANALYZE
+--- SONRA: index ile sadece ilgili satırlar okunur
+                                                                                       QUERY PLAN                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=56174.50..56176.27 rows=101 width=12) (actual time=51.563..53.690 rows=182.00 loops=1)
+   Group Key: y.tarih
+   Buffers: shared hit=330 read=28911 written=8
+   ->  Sort  (cost=56174.50..56174.75 rows=101 width=8) (actual time=51.538..52.406 rows=38078.00 loops=1)
+         Sort Key: y.tarih
+         Sort Method: quicksort  Memory: 2429kB
+         Buffers: shared hit=330 read=28911 written=8
+         ->  Nested Loop  (cost=44.76..56171.14 rows=101 width=8) (actual time=0.599..48.950 rows=38078.00 loops=1)
+               Buffers: shared hit=330 read=28911 written=8
+               ->  Nested Loop  (cost=0.42..24.48 rows=1 width=4) (actual time=0.021..0.024 rows=1.00 loops=1)
+                     Buffers: shared hit=2 read=3
+                     ->  Index Scan using uq_sehir_kod on sehir s  (cost=0.14..8.16 rows=1 width=2) (actual time=0.008..0.011 rows=1.00 loops=1)
+                           Index Cond: ((kod)::text = 'NYC'::text)
+                           Index Searches: 1
+                           Buffers: shared hit=1 read=1
+                     ->  Index Scan using uq_istasyon_sehir_kod on istasyon i  (cost=0.28..8.29 rows=1 width=6) (actual time=0.011..0.011 rows=1.00 loops=1)
+                           Index Cond: ((sehir_id = s.sehir_id) AND ((kaynak_kod)::text = '610'::text))
+                           Index Searches: 1
+                           Buffers: shared hit=1 read=2
+               ->  Append  (cost=44.34..55933.00 rows=21366 width=12) (actual time=0.578..46.857 rows=38078.00 loops=1)
+                     Buffers: shared hit=328 read=28908 written=8
+                     ->  Bitmap Heap Scan on saatlik_yolculuk_2024_01 y_1  (cost=44.34..9344.43 rows=3601 width=12) (actual time=0.577..7.505 rows=6446.00 loops=1)
+                           Recheck Cond: (istasyon_id = i.istasyon_id)
+                           Heap Blocks: exact=4954
+                           Buffers: shared hit=94 read=4869
+                           ->  Bitmap Index Scan on saatlik_yolculuk_2024_01_istasyon_id_tarih_idx  (cost=0.00..43.44 rows=3601 width=0) (actual time=0.226..0.227 rows=6446.00 loops=1)
+                                 Index Cond: (istasyon_id = i.istasyon_id)
+                                 Index Searches: 1
+                                 Buffers: shared read=9
+                     ->  Bitmap Heap Scan on saatlik_yolculuk_2024_02 y_2  (cost=38.38..8722.33 rows=3349 width=12) (actual time=0.542..6.243 rows=5982.00 loops=1)
+                           Recheck Cond: (istasyon_id = i.istasyon_id)
+                           Heap Blocks: exact=4580
+                           Buffers: shared hit=96 read=4492
+                           ->  Bitmap Index Scan on saatlik_yolculuk_2024_02_istasyon_id_tarih_idx  (cost=0.00..37.55 rows=3349 width=0) (actual time=0.222..0.222 rows=5982.00 loops=1)
+                                 Index Cond: (istasyon_id = i.istasyon_id)
+                                 Index Searches: 1
+                                 Buffers: shared read=8
+                     ->  Bitmap Heap Scan on saatlik_yolculuk_2024_03 y_3  (cost=44.13..9367.43 rows=3574 width=12) (actual time=0.560..6.759 rows=6371.00 loops=1)
+                           Recheck Cond: (istasyon_id = i.istasyon_id)
+                           Heap Blocks: exact=4912
+                           Buffers: shared hit=138 read=4782
+                           ->  Bitmap Index Scan on saatlik_yolculuk_2024_03_istasyon_id_tarih_idx  (cost=0.00..43.23 rows=3574 width=0) (actual time=0.224..0.224 rows=6371.00 loops=1)
+                                 Index Cond: (istasyon_id = i.istasyon_id)
+                                 Index Searches: 1
+                                 Buffers: shared read=8
+                     ->  Bitmap Heap Scan on saatlik_yolculuk_2024_04 y_4  (cost=43.91..9274.52 rows=3546 width=12) (actual time=0.587..9.207 rows=6253.00 loops=1)
+                           Recheck Cond: (istasyon_id = i.istasyon_id)
+                           Heap Blocks: exact=4797
+                           Buffers: shared read=4805 written=3
+                           ->  Bitmap Index Scan on saatlik_yolculuk_2024_04_istasyon_id_tarih_idx  (cost=0.00..43.02 rows=3546 width=0) (actual time=0.259..0.259 rows=6253.00 loops=1)
+                                 Index Cond: (istasyon_id = i.istasyon_id)
+                                 Index Searches: 1
+                                 Buffers: shared read=8
+                     ->  Bitmap Heap Scan on saatlik_yolculuk_2024_05 y_5  (cost=44.68..9558.44 rows=3645 width=12) (actual time=0.643..7.917 rows=6474.00 loops=1)
+                           Recheck Cond: (istasyon_id = i.istasyon_id)
+                           Heap Blocks: exact=4966
+                           Buffers: shared read=4975 written=3
+                           ->  Bitmap Index Scan on saatlik_yolculuk_2024_05_istasyon_id_tarih_idx  (cost=0.00..43.77 rows=3645 width=0) (actual time=0.285..0.285 rows=6474.00 loops=1)
+                                 Index Cond: (istasyon_id = i.istasyon_id)
+                                 Index Searches: 1
+                                 Buffers: shared read=9
+                     ->  Bitmap Heap Scan on saatlik_yolculuk_2024_06 y_6  (cost=44.72..9559.02 rows=3650 width=12) (actual time=0.583..7.525 rows=6552.00 loops=1)
+                           Recheck Cond: (istasyon_id = i.istasyon_id)
+                           Heap Blocks: exact=4976
+                           Buffers: shared read=4985 written=2
+                           ->  Bitmap Index Scan on saatlik_yolculuk_2024_06_istasyon_id_tarih_idx  (cost=0.00..43.80 rows=3650 width=0) (actual time=0.242..0.243 rows=6552.00 loops=1)
+                                 Index Cond: (istasyon_id = i.istasyon_id)
+                                 Index Searches: 1
+                                 Buffers: shared read=9
+                     ->  Seq Scan on saatlik_yolculuk_diger y_7  (cost=0.00..0.00 rows=1 width=12) (actual time=0.005..0.005 rows=0.00 loops=1)
+                           Filter: (istasyon_id = i.istasyon_id)
+ Planning:
+   Buffers: shared hit=130 read=11
+ Planning Time: 0.329 ms
+ Execution Time: 53.724 ms
+(75 rows)
+
+=== 3. Materialized view: şehirlerin hafta içi saatlik profili ===
+--- ÖNCE: 19,6 milyon satırdan her seferinde hesaplanır
+                                                                                               QUERY PLAN                                                                                               
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=291231.91..296129.26 rows=1310 width=36) (actual time=1914.720..1918.122 rows=72.00 loops=1)
+   Group Key: t.sehir_id, t.saat
+   Buffers: shared hit=15599 read=109414 written=1
+   ->  Incremental Sort  (cost=291231.91..296011.33 rows=13104 width=12) (actual time=1914.705..1917.684 rows=9326.00 loops=1)
+         Sort Key: t.sehir_id, t.saat
+         Presorted Key: t.sehir_id
+         Full-sort Groups: 3  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+         Pre-sorted Groups: 3  Sort Method: quicksort  Average Memory: 194kB  Peak Memory: 194kB
+         Buffers: shared hit=15599 read=109414 written=1
+         ->  Subquery Scan on t  (cost=291208.74..295448.19 rows=13104 width=12) (actual time=1913.903..1916.911 rows=9326.00 loops=1)
+               Buffers: shared hit=15599 read=109414 written=1
+               ->  Finalize GroupAggregate  (cost=291208.74..295317.15 rows=13104 width=16) (actual time=1913.901..1916.502 rows=9326.00 loops=1)
+                     Group Key: i.sehir_id, y.tarih, y.saat
+                     Buffers: shared hit=15599 read=109414 written=1
+                     ->  Gather Merge  (cost=291208.74..294871.61 rows=31450 width=16) (actual time=1913.896..1915.486 rows=11347.00 loops=1)
+                           Workers Planned: 2
+                           Workers Launched: 2
+                           Buffers: shared hit=15599 read=109414 written=1
+                           ->  Sort  (cost=290208.71..290241.47 rows=13104 width=16) (actual time=1906.472..1906.575 rows=3782.33 loops=3)
+                                 Sort Key: i.sehir_id, y.tarih, y.saat
+                                 Sort Method: quicksort  Memory: 356kB
+                                 Buffers: shared hit=15599 read=109414 written=1
+                                 Worker 0:  Sort Method: quicksort  Memory: 222kB
+                                 Worker 1:  Sort Method: quicksort  Memory: 251kB
+                                 ->  Partial HashAggregate  (cost=289181.51..289312.55 rows=13104 width=16) (actual time=1905.322..1905.596 rows=3782.33 loops=3)
+                                       Group Key: i.sehir_id, y.tarih, y.saat
+                                       Batches: 1  Memory Usage: 537kB
+                                       Buffers: shared hit=15569 read=109414 written=1
+                                       Worker 0:  Batches: 1  Memory Usage: 537kB
+                                       Worker 1:  Batches: 1  Memory Usage: 537kB
+                                       ->  Hash Join  (cost=31.76..288772.81 rows=40870 width=12) (actual time=8.155..1448.667 rows=4800852.33 loops=3)
+                                             Hash Cond: (y.istasyon_id = i.istasyon_id)
+                                             Buffers: shared hit=15569 read=109414 written=1
+                                             ->  Parallel Append  (cost=0.00..288633.30 rows=40870 width=14) (actual time=8.021..1032.173 rows=4800852.33 loops=3)
+                                                   Buffers: shared hit=15546 read=109407 written=1
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_2024_05 y_5  (cost=0.00..49843.77 rows=7062 width=14) (actual time=7.502..456.795 rows=2573461.00 loops=1)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                                         Rows Removed by Filter: 816631
+                                                         Buffers: shared hit=4966 read=16627 written=1
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_2024_06 y_6  (cost=0.00..49688.92 rows=7041 width=14) (actual time=7.515..443.006 rows=2324158.00 loops=1)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                                         Rows Removed by Filter: 1055392
+                                                         Buffers: shared hit=4976 read=16550
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_2024_03 y_3  (cost=0.00..48771.62 rows=6911 width=14) (actual time=0.072..407.463 rows=2320906.00 loops=1)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                                         Rows Removed by Filter: 996208
+                                                         Buffers: shared hit=807 read=20322
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_2024_04 y_4  (cost=0.00..48021.78 rows=6805 width=14) (actual time=0.064..142.066 rows=819128.67 loops=3)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                                         Rows Removed by Filter: 269582
+                                                         Buffers: shared hit=4797 read=16007
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_2024_01 y_1  (cost=0.00..47391.29 rows=6715 width=14) (actual time=0.075..421.971 rows=2460122.00 loops=1)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                                         Rows Removed by Filter: 763113
+                                                         Buffers: shared read=20531
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_2024_02 y_2  (cost=0.00..44711.58 rows=6335 width=14) (actual time=9.044..396.858 rows=2266524.00 loops=1)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                                         Rows Removed by Filter: 774466
+                                                         Buffers: shared read=19370
+                                                   ->  Parallel Seq Scan on saatlik_yolculuk_diger y_7  (cost=0.00..0.00 rows=1 width=14) (actual time=0.001..0.001 rows=0.00 loops=1)
+                                                         Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+                                             ->  Hash  (cost=19.67..19.67 rows=967 width=6) (actual time=0.128..0.129 rows=967.00 loops=3)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 46kB
+                                                   Buffers: shared hit=23 read=7
+                                                   ->  Seq Scan on istasyon i  (cost=0.00..19.67 rows=967 width=6) (actual time=0.011..0.079 rows=967.00 loops=3)
+                                                         Buffers: shared hit=23 read=7
+ Planning:
+   Buffers: shared hit=37 read=16 dirtied=1
+ Planning Time: 0.344 ms
+ JIT:
+   Functions: 138
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 2.347 ms (Deform 0.743 ms), Inlining 0.000 ms, Optimization 0.924 ms, Emission 23.125 ms, Total 26.396 ms
+ Execution Time: 1918.829 ms
+(74 rows)
+
+--- SONRA: önceden hesaplanmış materialized view okunur
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=345.08..346.37 rows=43 width=36) (actual time=2.291..2.837 rows=72.00 loops=1)
+   Group Key: sehir_id, saat
+   Buffers: shared read=83
+   ->  Sort  (cost=345.08..345.24 rows=65 width=12) (actual time=2.280..2.470 rows=9326.00 loops=1)
+         Sort Key: sehir_id, saat
+         Sort Method: quicksort  Memory: 676kB
+         Buffers: shared read=83
+         ->  Seq Scan on mv_sehir_saatlik  (cost=0.00..343.12 rows=65 width=12) (actual time=0.046..1.476 rows=9326.00 loops=1)
+               Filter: ((EXTRACT(isodow FROM tarih) >= '1'::numeric) AND (EXTRACT(isodow FROM tarih) <= '5'::numeric))
+               Rows Removed by Filter: 3680
+               Buffers: shared read=83
+ Planning:
+   Buffers: shared hit=34 read=2
+ Planning Time: 0.094 ms
+ Execution Time: 2.848 ms
+(15 rows)
+
