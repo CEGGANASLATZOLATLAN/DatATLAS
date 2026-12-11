@@ -53,6 +53,13 @@ export async function anomaliler(kimlik) {
     WHERE o.tur = 'anomali' ORDER BY s.kod, o.tarih`);
 }
 
+export async function ozelGunler(kimlik, kod) {
+  return yetkiyleSorgula(kimlik, `
+    SELECT o.tarih, o.ad, o.tur
+    FROM atlas.ozel_gun o JOIN atlas.sehir s USING (sehir_id)
+    WHERE s.kod = $1 ORDER BY o.tarih`, [String(kod).toUpperCase()]);
+}
+
 export async function ozelGunMu(kimlik, sehirId, tarih) {
   const [r] = await yetkiyleSorgula(kimlik, `
     SELECT EXISTS (SELECT 1 FROM atlas.ozel_gun

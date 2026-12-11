@@ -6,6 +6,7 @@ const props = defineProps({
   merkez: { type: Array, required: true },
   noktalar: { type: Array, default: () => [] },
   seciliId: { type: Number, default: null },
+  yukseklik: { type: Number, default: 420 },
 });
 const emit = defineEmits(['sec']);
 
@@ -64,10 +65,9 @@ function lejantCiz(o) {
   lejant = L.control({ position: 'bottomleft' });
   lejant.onAdd = () => {
     const d = L.DomUtil.create('div', 'lejant');
-    d.innerHTML = `<div class="lejant-baslik">Günlük yolcu</div>
+    d.innerHTML = `<div class="lejant-baslik">Günlük yolculuk</div>
       <div class="lejant-bar" style="background:linear-gradient(90deg,${DURAKLAR.join(',')})"></div>
-      <div class="lejant-uclar"><span>${sayi(o.enKucuk)}</span><span>${sayi(o.ortanca)}</span><span>${sayi(o.enBuyuk)}</span></div>
-      <div class="lejant-not">en az · ortanca · en çok</div>`;
+      <div class="lejant-uclar"><span>${sayi(o.enKucuk)}<small>en az</small></span><span>${sayi(o.ortanca)}<small>ortanca</small></span><span>${sayi(o.enBuyuk)}<small>en çok</small></span></div>`;
     return d;
   };
   lejant.addTo(harita);
@@ -84,7 +84,7 @@ function ciz(sigdir = false) {
     const secili = n.istasyon_id === props.seciliId;
     const renk = gradyan(o.t(n.gunluk_ortalama || 0));
     L.circleMarker([n.lat, n.lon], {
-      radius: secili ? 8 : 5.5,
+      radius: secili ? 8 : 5,
       color: secili ? '#f2b84b' : 'rgba(0,0,0,0.55)',
       weight: secili ? 2.5 : 0.8,
       fillColor: renk,
@@ -113,7 +113,7 @@ const ZEMIN = CARTO_ANAHTAR
   : { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', atif: `${OSM_ATIF} katkıda bulunanlar` };
 
 onMounted(() => {
-  harita = L.map(kap.value, { zoomControl: true, attributionControl: true }).setView(props.merkez, 11);
+  harita = L.map(kap.value, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView(props.merkez, 11);
   L.tileLayer(ZEMIN.url, { attribution: ZEMIN.atif, maxZoom: 18 }).addTo(harita);
   ciz(true);
 });
@@ -128,14 +128,17 @@ onBeforeUnmount(() => harita?.remove());
 </script>
 
 <template>
-  <div ref="kap" class="harita"></div>
+  <div ref="kap" class="harita" :style="{ height: yukseklik + 'px' }"></div>
 </template>
 
 <style scoped>
-.harita { height: 420px; border-radius: 10px; overflow: hidden; border: 1px solid var(--cizgi); }
-.harita :deep(.lejant) { background: rgba(7, 8, 10, 0.92); border: 1px solid var(--cizgi); padding: 8px 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); font-size: 11px; color: var(--murekkep); min-width: 150px; }
+.harita { border-radius: 14px; overflow: hidden; border: 1px solid var(--cizgi); }
+.harita :deep(.lejant) { background: rgba(7, 8, 10, 0.92); border: 1px solid var(--cizgi); padding: 8px 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); font-size: 11px; color: var(--murekkep); min-width: 170px; }
 .harita :deep(.lejant-baslik) { font-weight: 600; margin-bottom: 5px; }
 .harita :deep(.lejant-bar) { height: 9px; border-radius: 5px; }
-.harita :deep(.lejant-not) { color: var(--soluk); font-size: 10px; margin-top: 1px; text-align: center; }
-.harita :deep(.lejant-uclar) { display: flex; justify-content: space-between; margin-top: 3px; font-family: 'JetBrains Mono', monospace; color: var(--soluk); }
+.harita :deep(.lejant-uclar) { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; color: var(--murekkep); font-variant-numeric: tabular-nums; }
+.harita :deep(.lejant-uclar span) { display: flex; flex-direction: column; }
+.harita :deep(.lejant-uclar span:nth-child(2)) { align-items: center; }
+.harita :deep(.lejant-uclar span:last-child) { align-items: flex-end; }
+.harita :deep(.lejant-uclar small) { color: var(--soluk); font-size: 10px; }
 </style>

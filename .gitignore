@@ -10,3 +10,5 @@ venv/
 services/grpc-tahmin/model/
 frontend/dist/
 veri/osm/
+frontend/public/avatar/*.jpg
+.calisma/

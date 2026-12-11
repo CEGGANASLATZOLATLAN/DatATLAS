@@ -55,6 +55,8 @@ rotalar.get('/istasyonlar/:id', async (i, y) => {
 
 rotalar.get('/anomaliler', async (i, y) => y.json(await sehirler.anomaliler(i.kimlik)));
 
+rotalar.get('/sehirler/:kod/ozel-gunler', async (i, y) => y.json(await sehirler.ozelGunler(i.kimlik, i.params.kod)));
+
 rotalar.post('/tahmin', async (i, y) => {
   y.json(await tahminYap(i.kimlik, i.body || {}));
 });

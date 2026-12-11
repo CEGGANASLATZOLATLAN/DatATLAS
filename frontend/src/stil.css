@@ -1,84 +1,103 @@
 :root {
   color-scheme: dark;
   --zemin: #07080a;
-  --kart: #121317;
-  --kart-acik: #1a1c20;
+  --yuzey: #0e0f12;
+  --yuzey-acik: #16181c;
+  --cizgi: #1f2126;
+  --cizgi-guclu: #2c2f35;
   --murekkep: #ececee;
-  --soluk: #9a9ca5;
-  --cizgi: #24262b;
+  --soluk: #8e919a;
+  --silik: #5d6069;
   --vurgu: #2fafe0;
-  --vurgu-yazi: #0e1a20;
+  --vurgu-yazi: #04131a;
   --ist: #f0704f;
   --nyc: #b39dfa;
   --sf: #f2b84b;
   --iyi: #4cc38a;
   --kotu: #f06a5d;
-  --golge: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.22);
   --baslik-font: 'Montserrat', 'Inter', system-ui, sans-serif;
-  font-family: 'Inter', system-ui, sans-serif;
+  --govde-font: 'Inter', system-ui, sans-serif;
+  font-family: var(--govde-font);
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
   color: var(--murekkep);
   background: var(--zemin);
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, h3 { margin: 0; font-family: var(--baslik-font); font-weight: 600; letter-spacing: -0.01em; }
-h2 { font-size: 1.05rem; }
-h3 { font-size: 0.9rem; color: var(--soluk); font-weight: 500; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; }
+body { margin: 0; line-height: 1.55; }
+h1, h2, h3 { margin: 0; font-family: var(--baslik-font); letter-spacing: -0.015em; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+h3 { font-size: 0.95rem; font-weight: 400; color: var(--soluk); font-family: var(--govde-font); letter-spacing: 0; }
+p { margin: 0; }
 
-.sayi { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.sayi { font-family: var(--baslik-font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
-.kart {
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-radius: 12px;
-  padding: 18px 20px;
-  box-shadow: var(--golge);
+.bulgu {
+  font-family: var(--baslik-font);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 22ch;
+  text-wrap: balance;
 }
+.dek { margin-top: 14px; font-size: 1.08rem; color: var(--soluk); max-width: 62ch; text-wrap: pretty; }
+
+.bolum { padding: 40px 0; border-top: 1px solid var(--cizgi); }
+.bolum:first-child { border-top: none; padding-top: 0; }
+.bolum-bas { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.bolum-bas h3 { margin-top: 4px; }
 
 .izgara { display: grid; gap: 16px; }
-.iki { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.iki { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 48px; }
 .uc { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.kart { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 14px; padding: 20px 22px; }
 
 button, select, input {
   font: inherit;
-  border: 1px solid var(--cizgi);
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: var(--kart-acik);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: 10px;
+  padding: 9px 13px;
+  background: var(--yuzey);
   color: var(--murekkep);
 }
-input:focus, select:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
 button { cursor: pointer; font-weight: 500; }
-button:hover { border-color: var(--vurgu); }
-button.ana { font-family: var(--baslik-font); background: var(--vurgu); color: var(--vurgu-yazi); border-color: var(--vurgu); font-weight: 600; }
-button.ana:hover { filter: brightness(1.1); }
+button:hover { border-color: var(--soluk); }
+button.ana { background: var(--vurgu); color: var(--vurgu-yazi); border-color: var(--vurgu); font-family: var(--baslik-font); font-weight: 700; }
+button.ana:hover { filter: brightness(1.08); }
 button:disabled { opacity: 0.5; cursor: default; }
 
-.etiket { font-family: var(--baslik-font); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soluk); }
+.etiket { font-size: 0.82rem; color: var(--soluk); margin-bottom: 6px; }
 .rozet {
-  display: inline-block; padding: 2px 8px; border-radius: 999px;
-  font-size: 0.75rem; font-weight: 600; background: var(--cizgi);
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 7px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; background: var(--yuzey-acik);
 }
-.rozet.IST { background: rgba(240, 112, 79, 0.16); color: var(--ist); }
-.rozet.NYC { background: rgba(179, 157, 250, 0.16); color: var(--nyc); }
-.rozet.SF { background: rgba(242, 184, 75, 0.16); color: var(--sf); }
+.rozet::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.rozet.IST { color: var(--ist); }
+.rozet.NYC { color: var(--nyc); }
+.rozet.SF { color: var(--sf); }
 
-.hata { background: rgba(240, 106, 93, 0.12); color: var(--kotu); border: 1px solid rgba(240, 106, 93, 0.35); padding: 10px 14px; border-radius: 8px; }
-.not { color: var(--soluk); font-size: 0.85rem; }
+.hata { background: rgba(240, 106, 93, 0.1); color: var(--kotu); border: 1px solid rgba(240, 106, 93, 0.3); padding: 10px 14px; border-radius: 10px; }
+.not { color: var(--soluk); font-size: 0.86rem; }
 
-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-th { text-align: left; font-weight: 500; color: var(--soluk); border-bottom: 1px solid var(--cizgi); padding: 6px 8px; }
-td { border-bottom: 1px solid var(--cizgi); padding: 7px 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { text-align: left; font-weight: 500; color: var(--soluk); border-bottom: 1px solid var(--cizgi-guclu); padding: 8px 10px; }
+td { border-bottom: 1px solid var(--cizgi); padding: 9px 10px; }
 td.sag, th.sag { text-align: right; }
 tr.secilebilir { cursor: pointer; }
-tr.secilebilir:hover td { background: var(--kart-acik); }
-tr.secili td { background: rgba(47, 175, 224, 0.12); }
+tr.secilebilir:hover td { background: var(--yuzey); }
+tr.secili td { background: rgba(47, 175, 224, 0.1); }
 
-.leaflet-container { background: #262626; }
-.leaflet-tooltip { background: #050607; color: var(--murekkep); border: 1px solid var(--cizgi); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.leaflet-container { background: #1c1c1c; font-family: var(--govde-font); position: relative; z-index: 0; isolation: isolate; }
+.leaflet-tooltip { background: #050607; color: var(--murekkep); border: 1px solid var(--cizgi-guclu); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); border-radius: 8px; }
 .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { display: none; }
-.leaflet-bar a { background: var(--kart); color: var(--murekkep); border-color: var(--cizgi); }
-.leaflet-bar a:hover { background: var(--kart-acik); }
+.leaflet-bar a { background: var(--yuzey); color: var(--murekkep); border-color: var(--cizgi); }
+.leaflet-bar a:hover { background: var(--yuzey-acik); }
 .leaflet-control-attribution { background: rgba(7, 8, 10, 0.85) !important; color: var(--soluk); }
 .leaflet-control-attribution a { color: var(--vurgu); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

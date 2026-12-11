@@ -55,6 +55,7 @@ export const api = {
   hava: (kod) => istek(`/sehirler/${kod}/hava`),
   istasyon: (id) => istek(`/istasyonlar/${id}`),
   anomaliler: () => istek('/anomaliler'),
+  ozelGunler: (kod) => istek(`/sehirler/${kod}/ozel-gunler`),
   tahmin: (govde) => istek('/tahmin', { yontem: 'POST', govde }),
   model: () => istek('/model'),
   ozet: (kod) => istek(`/rapor/ozet/${kod}`),
