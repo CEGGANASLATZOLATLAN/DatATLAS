@@ -1,0 +1,109 @@
+DatATLAS - Sistemi açma ve kapatma
+==================================
+
+Sistem beş parçadan oluşur:
+
+  Veritabanı (PostgreSQL, Docker)  :5432
+  Tahmin servisi (gRPC, Python)    :50051
+  Rapor servisi (SOAP, Node)       :8001
+  API gateway (REST, Node)         :3000
+  Site (Vue, Vite)                 :5173
+
+baslat.sh hepsini doğru sırayla açar, durdur.sh hepsini kapatır.
+
+
+AÇMAK
+-----
+
+1. Terminali aç.
+2. Proje klasörüne gir:
+
+     cd ~/Desktop/projeler/DatATLAS
+
+3. Scripti çalıştır:
+
+     ./baslat.sh
+
+Script şunları yapar:
+  - Docker kapalıysa açar ve hazır olmasını bekler.
+  - Veritabanını başlatır, sağlıklı olana kadar bekler.
+  - Tahmin, rapor, gateway ve site servislerini sırayla başlatır.
+    Her birinin portu açılmadan bir sonrakine geçmez.
+  - Bitince siteyi tarayıcıda açar: http://localhost:5173
+
+Servisler arka planda çalışır. Terminal penceresi kapatılabilir.
+
+
+KAPATMAK
+--------
+
+     cd ~/Desktop/projeler/DatATLAS
+     ./durdur.sh
+
+Script dört servisi kapatır ve veritabanını durdurur.
+Veri silinmez, bir sonraki açılışta her şey yerinde olur.
+
+
+KAYITLAR
+--------
+
+Servislerin çıktıları .calisma/ klasöründe tutulur:
+
+  .calisma/grpc.log
+  .calisma/soap.log
+  .calisma/gateway.log
+  .calisma/site.log
+
+Bir servis açılmazsa script hangi dosyaya bakılacağını yazar.
+Canlı izlemek için:
+
+     tail -f .calisma/gateway.log
+
+.calisma/ klasörü .gitignore'dadır, repoya gitmez.
+
+
+SORUN ÇIKARSA
+-------------
+
+"permission denied" hatası:
+  Scriptlerin çalıştırma izni yoktur. Bir kere şunu çalıştır:
+
+     chmod +x baslat.sh durdur.sh
+
+  Ya da her seferinde bash ile çalıştır:
+
+     bash baslat.sh
+
+"... açılmadı" hatası:
+  Portu başka bir süreç tutuyor olabilir. Önce kapat, sonra yeniden aç:
+
+     ./durdur.sh
+     ./baslat.sh
+
+Elle açılmış servis terminalleri:
+  durdur.sh bunları da port üzerinden bulup kapatır.
+
+
+DİKKAT
+------
+
+Veritabanını kapatmak için asla şunu yazma:
+
+     docker compose down -v
+
+-v veritabanının durduğu volume'ü siler. Yaklaşık 24,5 milyon satır
+veriyi baştan yüklemek gerekir. Her zaman durdur.sh ya da
+"docker compose stop" kullan.
+
+
+ELLE AÇMAK (script olmadan)
+---------------------------
+
+  docker compose up -d
+  python3 services/grpc-tahmin/sunucu.py
+  cd services && npm run soap
+  cd services && npm run gateway
+  cd frontend && npm run dev
+
+Her komut ayrı bir terminalde, bu sırayla çalıştırılır.
+Ayrıntılar: docs/servisler.md

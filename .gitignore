@@ -12,3 +12,4 @@ frontend/dist/
 veri/osm/
 frontend/public/avatar/*.jpg
 .calisma/
+.Rhistory
