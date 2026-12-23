@@ -188,11 +188,9 @@ Yerel deneme hesapları:
 - Çağan Enes Şimşek
 - Çınar Can Mızrak
 - Harun Aydemir
+- İbrahim Ethem Erarslan
 
 ## Bağlantılar
 
 - Trello: https://trello.com/b/hIS0mBiG/datatlas
 - Sunumlar: [SOA](sunum/sunum1SoA.key), [Veritabanı](sunum/sunum2VTYS.key)
-
-
-- İbrahim Ethem Erarslan
