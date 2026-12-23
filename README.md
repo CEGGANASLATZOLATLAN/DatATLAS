@@ -193,3 +193,6 @@ Yerel deneme hesapları:
 
 - Trello: https://trello.com/b/hIS0mBiG/datatlas
 - Sunumlar: [SOA](sunum/sunum1SoA.key), [Veritabanı](sunum/sunum2VTYS.key)
+
+
+- İbrahim Ethem Erarslan
