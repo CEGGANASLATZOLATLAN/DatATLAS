@@ -186,9 +186,9 @@ Yerel deneme hesapları:
 ## Ekip
 
 - Çağan Enes Şimşek
-- Çınar Can Mızrak
-- Harun Aydemir
-- İbrahim Ethem Erarslan
+- Çınar Can Mızrak       242804013
+- Harun Aydemir          242804002
+- İbrahim Ethem Erarslan 
 
 ## Bağlantılar
 
