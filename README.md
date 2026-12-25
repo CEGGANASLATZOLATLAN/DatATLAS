@@ -186,7 +186,7 @@ Yerel deneme hesapları:
 - Çağan Enes Şimşek      242802038
 - Çınar Can Mızrak       242804013
 - Harun Aydemir          242804002
-- İbrahim Ethem Erarslan 
+- İbrahim Ethem Erarslan 242802081
 
 ## Bağlantılar
 
