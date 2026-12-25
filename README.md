@@ -2,8 +2,6 @@
 
 İstanbul, New York ve San Francisco'nun raylı sistem yolculuk verisini tek veritabanında topladık, üstüne servis ve arayüz yazdık.
 
-YZM 3101 Veritabanı Yönetim Sistemleri ve YZM 3219 Servis Odaklı Mimari derslerinin ortak projesi. Manisa Celal Bayar Üniversitesi, Hasan Ferdi Turgutlu Teknoloji Fakültesi, 2026.
-
 ## Proje hakkında
 
 Ocak–Haziran 2024, saatlik veri.
@@ -185,7 +183,7 @@ Yerel deneme hesapları:
 
 ## Ekip
 
-- Çağan Enes Şimşek
+- Çağan Enes Şimşek      242802038
 - Çınar Can Mızrak       242804013
 - Harun Aydemir          242804002
 - İbrahim Ethem Erarslan 
