@@ -12,7 +12,7 @@ const demolar = [
   { ad: 'Sistem yöneticisi', renkler: ['ist', 'nyc', 'sf'], eposta: 'cagan.simsek@datatlas.dev', sifre: 'demo_admin_123' },
   { ad: 'Veri analisti', renkler: ['ist', 'nyc', 'sf'], eposta: 'cinar.mizrak@datatlas.dev', sifre: 'demo_analist_123' },
   { ad: 'İstanbul sorumlusu', renkler: ['ist'], eposta: 'harun.aydemir@datatlas.dev', sifre: 'demo_ist_123' },
-  { ad: 'New York sorumlusu', renkler: ['nyc'], eposta: 'john.cagan@datatlas.dev', sifre: 'demo_nyc_123' },
+  { ad: 'New York sorumlusu', renkler: ['nyc'], eposta: 'ibrahim.erarslan@datatlas.dev', sifre: 'demo_nyc_123' },
 ];
 
 async function gonder() {

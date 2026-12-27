@@ -52,7 +52,7 @@ Metrikler: `gunluk_ortalama`, `gece_endeksi`, `hafta_sonu_orani`, `sabah_zirve_s
 | cagan.simsek@datatlas.dev | demo_admin_123 | admin |
 | cinar.mizrak@datatlas.dev | demo_analist_123 | analist |
 | harun.aydemir@datatlas.dev | demo_ist_123 | şehir yetkilisi (İstanbul) |
-| john.cagan@datatlas.dev | demo_nyc_123 | şehir yetkilisi (NYC) |
+| ibrahim.erarslan@datatlas.dev | demo_nyc_123 | şehir yetkilisi (NYC) |
 
 ## Tahmin modeli
 

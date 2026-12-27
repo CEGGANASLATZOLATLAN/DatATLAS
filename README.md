@@ -179,7 +179,7 @@ Yerel deneme hesapları:
 | cagan.simsek@datatlas.dev | demo_admin_123 | admin |
 | cinar.mizrak@datatlas.dev | demo_analist_123 | analist |
 | harun.aydemir@datatlas.dev | demo_ist_123 | İstanbul sorumlusu |
-| john.cagan@datatlas.dev | demo_nyc_123 | New York sorumlusu |
+| ibrahim.erarslan@datatlas.dev | demo_nyc_123 | New York sorumlusu |
 
 ## Ekip
 

@@ -6,7 +6,7 @@ FROM (VALUES
     ('Çağan Enes Şimşek', 'cagan.simsek@datatlas.dev',  '05321112233', 'demo_admin_123',   'admin',           NULL),
     ('Çınar Can Mızrak',  'cinar.mizrak@datatlas.dev',  '05334445566', 'demo_analist_123', 'analist',         NULL),
     ('Harun Aydemir',     'harun.aydemir@datatlas.dev', '05357778899', 'demo_ist_123',     'sehir_yetkilisi', 'IST'),
-    ('John Cagan',        'john.cagan@datatlas.dev',    '12125550147', 'demo_nyc_123',     'sehir_yetkilisi', 'NYC')
+    ('İbrahim Ethem Erarslan', 'ibrahim.erarslan@datatlas.dev', '12125550147', 'demo_nyc_123',     'sehir_yetkilisi', 'NYC')
 ) AS v(ad_soyad, eposta, telefon, sifre, rol, sehir_kod)
 LEFT JOIN atlas.sehir s ON s.kod = v.sehir_kod
 ON CONFLICT (eposta) DO NOTHING;
